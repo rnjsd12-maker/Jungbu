@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>동원에프앤비 중부공장 무재해 기록판</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-extralight.woff') format('woff');
+            font-weight: 200;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-regular.woff') format('woff');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-bold.woff') format('woff');
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-black.woff') format('woff');
+            font-weight: 900;
+        }
+        
+        :root {
+            --dongwon-blue: #0056b3;
+            --dongwon-light-blue: #e3f2fd;
+            --dongwon-accent: #2c98d7;
+            --text-dark: #333;
+            --text-light: #fff;
+            --box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-dark);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-image: url('산막이옛길.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            background-color: #e0f7fa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 공통 화면 스타일 */
+        .screen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 10;
+        }
+
+        /* 활성화된 화면 스타일 */
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dashboard-screen {
+            background-color: rgba(255, 255, 255, 0);
+        }
+
+        .video-screen {
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .video-screen video {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .promotion-screen {
+            background-color: rgba(255, 255, 255, 0);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 이미지 전환 효과를 위한 스타일 */
+        .promo-image {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 100%; /* 상하로 꽉 채움 */
+            object-fit: contain; /* 이미지 비율 유지 */
+            transform: translate(-50%, 100%); /* 가운데 정렬 후 아래로 이동 */
+            opacity: 0; /* 처음에는 투명하게 */
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out; /* 부드러운 전환 효과 */
+        }
+
+        .promo-image.active {
+            transform: translate(-50%, 0); /* 활성화되면 제자리로 이동 */
+            opacity: 1; /* 활성화되면 보이게 */
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 20px;
+            text-align: center;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .header {
+            margin-bottom: 5px;
+            margin-top: 5px;
+        }
+        
+        .main-title {
+            background-color: var(--dongwon-blue);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-size: clamp(24px, 4vw, 40px);
+            font-weight: 900;
+            margin: 0 auto 10px auto;
+            display: inline-block;
+        }
+        
+        .sub-title {
+            font-size: clamp(30px, 4.5vw, 50px);
+            font-weight: 900;
+            color: #ff0000;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            padding: 25px 20px;
+            border-radius: 15px;
+            background-color: var(--dongwon-light-blue);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-card.main-stat {
+            background-color: var(--dongwon-accent);
+            color: var(--text-light);
+            grid-column: 1 / -1;
+        }
+
+        .stat-card h3 {
+            font-size: clamp(16px, 2.5vw, 20px);
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: 0.8px;
+        }
+
+        .stat-card .value {
+            font-family: 'Roboto', sans-serif;
+            font-size: clamp(48px, 8vw, 80px);
+            font-weight: 900;
+            line-height: 1;
+        }
+        .stat-card .value.time-val {
+            font-size: clamp(36px, 5vw, 56px);
+        }
+        
+        .input-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .input-group label {
+            font-size: clamp(16px, 2vw, 18px);
+            font-weight: 700;
+            color: var(--dongwon-blue);
+        }
+
+        .input-group input {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 16px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--dongwon-accent);
+        }
+
+        .dates-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .date-box {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            background: #f1f8e9;
+            color: #388e3c;
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+
+        .message-box {
+            background: #388e3c;
+            color: var(--text-light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: clamp(18px, 3vw, 24px);
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer {
+            margin-top: 25px;
+            background-color: var(--dongwon-blue);
+            color: var(--text-light);
+            padding: 15px 0;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 30;
+        }
+        
+        .footer .factory-name, .footer .catchphrase {
+            font-weight: 700;
+            font-size: clamp(14px, 2vw, 18px);
+            letter-spacing: 0.5px;
+        }
+        
+        .footer .catchphrase {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="dashboardScreen" class="screen dashboard-screen active">
+        <div class="container">
+            <header class="header">
+                <h1 class="main-title">《 동원에프앤비 중부공장 무재해 기록판 》</h1>
+            </header>
+            <main class="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>목표일수</h3>
+                        <div class="value" id="goalVal">5000</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>달성일수</h3>
+                        <div class="value" id="achieveVal">0000</div>
+                    </div>
+                    <div class="stat-card main-stat">
+                        <h3>현재 달성시간</h3>
+                        <div class="value time-val" id="periodVal">00일 00:00:00</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="goalInput">목표일수</label>
+                    <input type="number" id="goalInput" value="5000" min="1" required />
+                    <label for="startInput">시작일시</label>
+                    <input type="date" id="startInput" required />
+                </div>
+                <div class="dates-info">
+                    <div class="date-box" id="startBox">----년 --월 --일 시작</div>
+                    <div class="date-box" id="nowBox">----년 --월 --일 현재</div>
+                </div>
+                <div class="message-box">
+                    ｢산업안전보건법｣ 제5조 및 제6조 : 근로자는 사업주가 행한 산재예방에 관한 조치사항을 지켜야 합니다.
+                </div>
+            </main>
+        </div>
+    </div>
+    <div id="videoScreen" class="screen video-screen">
+        <video id="full-screen-video" src="동원샘물2.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div id="promotionScreen" class="screen promotion-screen">
+        <img id="promoImage1" src="동원샘물1.png" alt="동원샘물 광고 이미지 1" class="promo-image" />
+        <img id="promoImage2" src="동원샘물3.png" alt="동원샘물 광고 이미지 2" class="promo-image" />
+        <img id="promoImage3" src="동원샘물4.png" alt="동원샘물 광고 이미지 3" class="promo-image" />
+    </div>
+    <footer class="footer">
+        <div class="factory-name">우리는 동원에프앤비【중부공장】입니다</div>
+        <div class="catchphrase" id="catchphrase">😊 동원에프앤비 중부공장의 무재해 달성을 늘 응원합니다! 😊</div>
+    </footer>
+
+    <script>
+        const phrases = [
+            "😊 동원에프앤비 중부공장의 무재해 달성을 늘 응원합니다! 😊",
+            "무재해사업장 달성을 위해 모두 노력해주세요! 💪",
+            "안전은 기본, 행복은 선택! 오늘도 무재해 화이팅! 🔥",
+            "오늘의 안전, 내일의 생명! 💖",
+            "함께하는 안전, 함께 누리는 행복! ✨",
+            "확신하는 안전보다, 확인하는 안전을 우선합시다! ✅",
+            "안전 수칙을 준수하여 재해를 예방합시다! 🛡️"
+        ];
+        let phraseIdx = 0;
+        
+        setInterval(() => {
+            const catchphraseElement = document.getElementById('catchphrase');
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            catchphraseElement.textContent = phrases[phraseIdx];
+        }, 3000);
+
+        function getDiffTime(start, now) {
+            let ms = now.getTime() - start.getTime();
+            if (ms < 0) ms = 0;
+            let days = Math.floor(ms / (1000 * 60 * 60 * 24));
+            ms -= days * 1000 * 60 * 60 * 24;
+            let hours = Math.floor(ms / (1000 * 60 * 60));
+            ms -= hours * 1000 * 60 * 60;
+            let minutes = Math.floor(ms / (1000 * 60));
+            ms -= minutes * 1000 * 60;
+            let seconds = Math.floor(ms / 1000);
+            return {days, hours, minutes, seconds};
+        }
+
+        function updateBoard() {
+            const goalInput = document.getElementById('goalInput');
+            const startInput = document.getElementById('startInput');
+            
+            let goal = goalInput.value.trim();
+            let startVal = startInput.value.trim();
+            let startDate = startVal ? new Date(startVal) : null;
+            let nowDate = new Date();
+
+            document.getElementById('goalVal').textContent = goal && !isNaN(goal) ? goal : '0';
+            let achieve = 0;
+            if (startDate && nowDate.getTime() >= startDate.getTime()) {
+                let diff = nowDate.getTime() - startDate.getTime();
+                achieve = Math.floor(diff / (1000 * 60 * 60 * 24));
+            }
+            document.getElementById('achieveVal').textContent = String(achieve).padStart(4, '0');
+
+            let t = startDate ? getDiffTime(startDate, nowDate) : {days:0, hours:0, minutes:0, seconds:0};
+            document.getElementById('periodVal').textContent = 
+                `${String(t.days).padStart(2,'0')}일 ${String(t.hours).padStart(2,'0')}:${String(t.minutes).padStart(2,'0')}:${String(t.seconds).padStart(2,'0')}`;
+            
+            const fmt = (dt, pfx = '') => {
+                if (!dt) return `----년 --월 --일${pfx}`;
+                const pad = n => String(n).padStart(2, '0');
+                return `${dt.getFullYear()}년 ${pad(dt.getMonth() + 1)}월 ${pad(dt.getDate())}일${pfx}`;
+            };
+            document.getElementById('startBox').textContent = fmt(startDate, ' 시작');
+            document.getElementById('nowBox').textContent = fmt(nowDate, ' 현재');
+        }
+
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const videoScreen = document.getElementById('videoScreen');
+        const fullScreenVideo = document.getElementById('full-screen-video');
+        const promotionScreen = document.getElementById('promotionScreen');
+        const promoImages = promotionScreen.querySelectorAll('.promo-image');
+
+        let currentScreenIndex = 0;
+        let currentPromoImageIndex = 0;
+
+        const screens = [dashboardScreen, videoScreen, promotionScreen];
+        
+        // 각 화면의 전환 시간을 독립적으로 설정 (전문가용)
+        const dashboardScreenDuration = 15000;
+        const videoScreenDuration = 15000;
+        const promoImageDisplayDuration = 7000; // 각 프로모션 이미지 표시 시간
+        const promoTransitionDuration = 800; // 이미지 전환 애니메이션 시간
+
+        let mainTransitionInterval;
+        let promoImageInterval;
+        
+        function showScreen(index) {
+            screens.forEach((screen) => screen.classList.remove('active'));
+            
+            if (promoImageInterval) {
+                clearInterval(promoImageInterval);
+                promoImageInterval = null;
+            }
+            fullScreenVideo.pause();
+            fullScreenVideo.currentTime = 0;
+            
+            screens[index].classList.add('active');
+            
+            if (index === 1) { // 비디오 화면
+                fullScreenVideo.play();
+            } else if (index === 2) { // 프로모션 화면
+                promoImages.forEach(img => {
+                    img.classList.remove('active');
+                });
+                
+                currentPromoImageIndex = 0;
+                setTimeout(() => {
+                    promoImages[currentPromoImageIndex].classList.add('active');
+                }, 50);
+
+                promoImageInterval = setInterval(nextPromoImage, promoImageDisplayDuration);
+            }
+            
+            currentScreenIndex = index;
+            resetMainTransitionInterval();
+        }
+
+        function nextPromoImage() {
+            if (screens[currentScreenIndex] !== promotionScreen) {
+                return;
+            }
+
+            const currentImage = promoImages[currentPromoImageIndex];
+            currentImage.classList.remove('active');
+            
+            currentPromoImageIndex++;
+            
+            if (currentPromoImageIndex >= promoImages.length) {
+                clearInterval(promoImageInterval);
+                promoImageInterval = null;
+                setTimeout(() => {
+                    let nextIndex = (currentScreenIndex + 1) % screens.length;
+                    showScreen(nextIndex);
+                }, promoTransitionDuration);
+                return;
+            }
+            
+            const nextImage = promoImages[currentPromoImageIndex];
+            setTimeout(() => {
+                nextImage.classList.add('active');
+            }, 50);
+        }
+
+        function resetMainTransitionInterval() {
+            clearInterval(mainTransitionInterval);
+            let nextScreenDelay;
+            if (currentScreenIndex === 0) {
+                nextScreenDelay = dashboardScreenDuration;
+            } else if (currentScreenIndex === 1) {
+                nextScreenDelay = videoScreenDuration;
+            } else {
+                // 프로모션 화면 총 시간: 각 사진 표시 시간 * 사진 개수 + 전환 애니메이션 시간
+                nextScreenDelay = (promoImages.length * promoImageDisplayDuration) + (promoImages.length * promoTransitionDuration);
+            }
+            mainTransitionInterval = setInterval(() => {
+                let nextIndex = (currentScreenIndex + 1) % screens.length;
+                showScreen(nextIndex);
+            }, nextScreenDelay);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('startInput').value = '2020-01-01';
+            
+            updateBoard();
+            setInterval(updateBoard, 1000);
+            
+            document.getElementById('goalInput').addEventListener('input', updateBoard);
+            document.getElementById('startInput').addEventListener('change', updateBoard);
+
+            showScreen(0);
+        });
+        
+        // 1번 사진 로드 후 2, 3번 사진의 너비 조정
+        const promoImage1 = document.getElementById('promoImage1');
+        const promoImage2 = document.getElementById('promoImage2');
+        const promoImage3 = document.getElementById('promoImage3');
+
+        promoImage1.onload = () => {
+            const firstImageWidth = promoImage1.clientWidth;
+            promoImage2.style.width = firstImageWidth + 'px';
+            promoImage3.style.width = firstImageWidth + 'px';
+        };
+    </script>
+</body>
+</html>
